@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Student Voice Chatbot</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+<nav class="top-nav">
+    <div class="nav-left">
+        🎓 Student Portal
+    </div>
+
+    <div class="nav-right">
+        <span class="username">
+            Welcome, {{ username }}
+        </span>
+
+        <img src="/static/user.png" alt="User" class="user-img">
+
+        <!-- ✅ Logout Button -->
+        <form action="/logout" method="POST" style="margin-left: 10px;">
+            <button class="logout-btn">Logout</button>
+        </form>
+    </div>
+</nav>
+
+<div class="chat-container">
+    <h2> 🎓 Student Assistant</h2>
+
+    <!-- Student ID -->
+    <input type="text" id="studentId" placeholder="Student ID (optional)">
+
+    <!-- Chat Messages -->
+    <div id="chat-box"></div>
+
+    <!-- Input Area -->
+    <div class="input-area">
+        <input type="text" id="message" placeholder="Speak or type your question...">
+        <button onclick="sendMessage()">Send</button>
+        <button onclick="startVoice()">🎤</button>
+    </div>
+
+    <!-- PDF Upload Section -->
+    <div class="pdf-upload">
+        <input type="file" id="pdfFile" accept="application/pdf">
+        <button onclick="uploadPDF()">📄 Review PDF</button>
+        <button onclick="askPDF()">📘 Ask PDF</button>
+    </div>
+</div>
+
+<script src="/static/script.js"></script>
+</body>
+</html>
